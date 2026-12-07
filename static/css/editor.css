@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#language-toggle {
+    padding: 9px 16px;
+    background: #374151;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+#editor {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* -------------------------
+   AVAILABLE BLOCKS
+------------------------- */
+
+#available {
+    width: 220px;
+    flex-shrink: 0;
+
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0001;
+    z-index: 10;
+}
+
+#available h3 {
+    margin-top: 0;
+}
+
+.palette-block {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    color: white;
+    cursor: grab;
+    user-select: none;
+    font-weight: bold;
+}
+
+.palette-block:active {
+    cursor: grabbing;
+}
+
+.drive {
+    background: #2563eb;
+}
+
+.turn {
+    background: #16a34a;
+}
+
+/* -------------------------
+   PROGRAM AREA
+------------------------- */
+
+#workspace {
+    flex: 1;
+    min-width: 0;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+#start-block {
+    background: #374151;
+    color: white;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#program {
+    min-height: 100px;
+}
+
+.program-item {
+    margin: 4px 0;
+}
+
+.program-block {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding: 10px;
+    border-radius: 6px;
+    color: white;
+
+    cursor: grab;
+    user-select: none;
+}
+
+.program-block:active {
+    cursor: grabbing;
+}
+
+.program-block.dragging {
+    opacity: 0.5;
+}
+
+.line-number {
+    min-width: 25px;
+    color: #ffffffcc;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.drag-handle {
+    font-size: 18px;
+    cursor: grab;
+}
+
+.program-block input,
+.program-block select {
+    padding: 5px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    max-width: 110px;
+}
+
+.program-block button {
+    margin-left: auto;
+    border: none;
+    background: #0003;
+    color: white;
+    border-radius: 4px;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+
+.program-block button:hover {
+    background: #0005;
+}
+
+/* -------------------------
+   DROP ZONES
+------------------------- */
+
+.drop-zone {
+    height: 15px;
+    margin: 2px 0;
+    border-radius: 5px;
+}
+
+.drop-zone.drag-over {
+    height: 24px;
+    background: #facc15;
+}
+
+/* -------------------------
+   SUBMIT
+------------------------- */
+
+#submit-button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#submit-button:hover {
+    background: #1d4ed8;
+}
+
+#status {
+    margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 10px;
+    }
+
+    #editor {
+        flex-direction: column;
+    }
+
+    #available {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        max-height: 220px;
+    }
+
+    #workspace {
+        width: 100%;
+    }
+}

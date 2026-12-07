@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Athena - {{ team }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">
+</head>
+<body>
+
+    <div class="page-header">
+        <h1 data-i18n="editorTitle">Project Athena - {{ team }}</h1>
+        <button id="language-toggle" type="button">עברית</button>
+    </div>
+
+    <div id="editor">
+
+        <!-- AVAILABLE BLOCKS -->
+        <div id="available">
+            <h3 data-i18n="availableBlocks">Available Blocks</h3>
+
+            <div class="palette-block drive" draggable="true" data-type="drive">
+                <span data-i18n="drive">Drive</span>
+            </div>
+
+            <div class="palette-block turn" draggable="true" data-type="turn">
+                <span data-i18n="turn">Turn</span>
+            </div>
+        </div>
+
+        <!-- PROGRAM WORKSPACE -->
+        <div id="workspace">
+            <div id="start-block" data-i18n="startBlock">When program starts</div>
+
+            <div id="program"></div>
+
+            <button id="submit-button" data-i18n="submitCode">Submit Code</button>
+
+            <div id="status"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Values supplied by the server (team name and program limits).
+        window.ATHENA = {{ athena_config | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>

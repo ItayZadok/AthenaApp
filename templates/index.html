@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Athena</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <div class="container">
+        <button id="language-toggle" type="button">עברית</button>
+        <h2 data-i18n="projectTitle">Project Athena</h2>
+        <form id="teamForm">
+            <input id="team" data-i18n-placeholder="teamPlaceholder" placeholder="Enter team name" required>
+            <button type="submit" data-i18n="openEditor">Open Editor</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

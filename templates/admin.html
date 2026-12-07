@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <div class="page-header">
+        <h1 data-i18n="submissionsTitle">Team Submissions</h1>
+        <button id="language-toggle" type="button" class="primary">עברית</button>
+    </div>
+
+    {% if submissions %}
+        {% for team, code in submissions.items() %}
+            <div class="submission">
+                <h2>Team {{ team }}</h2>
+
+                <pre>{{ code }}</pre>
+
+                <button type="button" class="primary copy-button">
+                    <span data-i18n="copyCode">Copy Code</span>
+                </button>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p data-i18n="noSubmissions">No submissions yet.</p>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
